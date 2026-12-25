@@ -10,14 +10,15 @@ on:
         required: true
       runner:
         description: Machine to build on
-        default: macos-15
+        default: macos-15-intel
 permissions:
   contents: write
   id-token: write
   attestations: write
 jobs:
   release:
-    runs-on: ${{ inputs.runner || 'macos-26' }}
+    # Builds for both kinds of Mac. GitHub's Apple silicon machines are often all taken.
+    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
     timeout-minutes: 20
     env:
       TAG: ${{ inputs.tag || github.ref_name }}

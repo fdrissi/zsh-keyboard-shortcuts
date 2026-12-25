@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The release runs these tests on Apple silicon. Its machines are often all taken, too often for every push.
+        # Intel, because GitHub's Apple silicon machines are often all taken.
         os: [macos-15-intel, macos-26-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15

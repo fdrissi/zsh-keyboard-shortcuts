@@ -40,5 +40,5 @@ hold Control.
 
 ## Release
 
-Raise `version` in `Cargo.toml`, run `cargo test`, commit, and push a tag such as `v0.2.0`. GitHub Actions builds and
-publishes the download.
+Raise `version` in `Cargo.toml`, run `cargo test` on an Apple silicon Mac, commit, and push a tag such as `v0.2.0`. GitHub
+Actions tests on Intel, builds for both kinds of Mac, and publishes the download.
