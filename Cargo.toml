@@ -1,0 +1,24 @@
+[package]
+name = "shortterm"
+version = "0.1.0"
+edition = "2024"
+description = "Zsh keyboard shortcuts, shown while you hold Control or Option at the prompt"
+license = "MIT"
+repository = "https://github.com/fdrissi/zsh-keyboard-shortcuts"
+readme = "README.md"
+publish = false
+
+[dependencies]
+libc = "0.2.192"
+objc2-core-foundation = { version = "0.3.2", default-features = false, features = ["std", "CFArray", "CFDictionary", "CFNumber", "CFPreferences", "CFString"] }
+objc2-core-graphics = { version = "0.3.2", default-features = false, features = ["std", "CGEventSource", "CGEventTypes"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[dev-dependencies]
+vt100 = "0.18.1"

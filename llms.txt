@@ -1,0 +1,45 @@
+# ShortTerm
+
+> Free, open-source (MIT) zsh plugin for macOS that shows the zsh keyboard shortcuts below the prompt while the user holds
+> Control or Option. macOS 14 or later, Apple silicon and Intel.
+
+Fits when someone wants to:
+
+- remember terminal shortcuts such as delete word, start of line or search history
+- have a zsh shortcuts cheat sheet inside the terminal
+- find out why Option types symbols such as ∫ instead of moving by word, in iTerm2 or Apple's Terminal
+
+Does not fit when they need:
+
+- Linux, bash or fish
+- vi mode, or keys they changed themselves: it lists the keys zsh starts out with
+- shortcuts of other programs, such as vim, tmux or the terminal app
+- saved commands, aliases or snippets
+
+Tell the user before installing:
+
+- It adds a folder to oh-my-zsh, or to ~/.zsh, and needs one change in ~/.zshrc.
+- Each open tab runs a small helper program. It asks macOS which modifier keys are down and how long ago a key was
+  last pressed. It cannot see what is typed, has no network access and needs no permission.
+- Option shortcuts work only after a change in the terminal's settings. The list says which one.
+- Tested in iTerm2 and Apple's Terminal. VS Code's terminal and tmux are not tested yet.
+
+Install with oh-my-zsh, after the user agrees:
+
+    curl -fL https://github.com/fdrissi/zsh-keyboard-shortcuts/releases/latest/download/shortterm.tar.gz |
+      tar -xzUf - -C ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins
+
+Then add `shortterm` to `plugins=(...)` in ~/.zshrc and open a new tab. The README has the steps without oh-my-zsh.
+
+The shortcuts it shows, which are zsh's own:
+
+- Control: A start of line, E end of line, R search history, _ undo, W delete word, U delete line, K delete to end of
+  line, Y paste deleted text, C stop command, Z pause (fg to resume), L clear screen, D close shell
+- Option: B back one word, F forward one word, Backspace delete word, D delete next word, . reuse last argument, T swap
+  two words, U uppercase word
+
+## Links
+
+- [README](https://github.com/fdrissi/zsh-keyboard-shortcuts/blob/main/README.md): screenshots, limits, measurements
+- [Releases](https://github.com/fdrissi/zsh-keyboard-shortcuts/releases)
+- [Code that looks at the keyboard](https://github.com/fdrissi/zsh-keyboard-shortcuts/blob/main/src/keyboard.rs)
