@@ -15,7 +15,8 @@ Needs macOS 14 or later, on Apple silicon or Intel.
 **With [oh-my-zsh](https://ohmyz.sh):**
 
 ```sh
-curl -fL https://github.com/fdrissi/zsh-keyboard-shortcuts/releases/latest/download/shortterm.tar.gz |
+curl -fL \
+  https://github.com/fdrissi/zsh-keyboard-shortcuts/releases/latest/download/shortterm.tar.gz |
   tar -xzUf - -C ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins
 ```
 
@@ -29,10 +30,14 @@ plugins=(git shortterm)
 
 ```sh
 mkdir -p ~/.zsh
-curl -fL https://github.com/fdrissi/zsh-keyboard-shortcuts/releases/latest/download/shortterm.tar.gz |
+curl -fL \
+  https://github.com/fdrissi/zsh-keyboard-shortcuts/releases/latest/download/shortterm.tar.gz |
   tar -xzUf - -C ~/.zsh
 echo 'source ~/.zsh/shortterm/shortterm.plugin.zsh' >> ~/.zshrc
 ```
+
+**With zinit, antidote or another plugin manager:** load `fdrissi/zsh-keyboard-shortcuts`. They copy only the source, so
+run `cargo build --release` once in the folder that ShortTerm names. That needs [Rust](https://rustup.rs).
 
 Open a new tab and hold Control.
 
@@ -117,8 +122,7 @@ cd zsh-keyboard-shortcuts
 ./install.sh
 ```
 
-This puts it into oh-my-zsh without touching `~/.zshrc`. For another plugin manager, run `cargo build --release` in the
-copy it made of this repository.
+This puts it into oh-my-zsh without touching `~/.zshrc`.
 
 ## For AI assistants
 

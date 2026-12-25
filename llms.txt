@@ -26,7 +26,8 @@ Tell the user before installing:
 
 Install with oh-my-zsh, after the user agrees:
 
-    curl -fL https://github.com/fdrissi/zsh-keyboard-shortcuts/releases/latest/download/shortterm.tar.gz |
+    curl -fL \
+      https://github.com/fdrissi/zsh-keyboard-shortcuts/releases/latest/download/shortterm.tar.gz |
       tar -xzUf - -C ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins
 
 Then add `shortterm` to `plugins=(...)` in ~/.zshrc and open a new tab. The README has the steps without oh-my-zsh.
