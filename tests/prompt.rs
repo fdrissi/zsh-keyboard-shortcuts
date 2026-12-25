@@ -352,6 +352,8 @@ fn your_own_jobs_are_left_alone() {
     shell.press_and_settle(&LOAD.replace('\n', "\r"));
     let jobs = shell.press_and_settle("\x0cjobs\r");
     assert!(jobs.starts_with("> jobs\n[1]  + suspended  sleep 9\n>"), "{jobs}");
+    let copies = Command::new("pgrep").args(["-P", &shell.zsh.id().to_string(), "zsh"]).output().unwrap();
+    assert_eq!(copies.stdout, b"", "a second zsh stays behind");
     shell.press_and_settle("kill %1\r");
 }
 

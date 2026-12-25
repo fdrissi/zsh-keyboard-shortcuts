@@ -24,9 +24,9 @@ _shortterm_start() {
   emulate -L zsh
   setopt no_monitor no_notify
   local in out
-  # The braces end at once, so the watcher is not a child of this shell. If it were, the terminal
+  # The subshell ends at once, so the watcher is not a child of this shell. If it were, the terminal
   # could warn about a running program when you close the tab.
-  coproc { $_shortterm_program & }
+  coproc ( $_shortterm_program & )
   _shortterm_forget_job
   exec {in}<&p {out}>&p
   coproc :  # makes zsh drop its own copies of the pipes
