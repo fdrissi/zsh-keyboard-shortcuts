@@ -10,8 +10,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Between them: both kinds of Mac, and the two newest versions of macOS.
-        os: [macos-15-intel, macos-26]
+        # The release runs these tests on Apple silicon. Its machines are often all taken, too often for every push.
+        os: [macos-15-intel, macos-26-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
