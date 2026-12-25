@@ -1,6 +1,6 @@
 [package]
 name = "shortterm"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "Zsh keyboard shortcuts, shown while you hold Control or Option at the prompt"
 license = "MIT"
